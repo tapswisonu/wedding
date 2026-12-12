@@ -303,11 +303,14 @@ export function MeetTheCoupleShowcase() {
               />
             </div>
             <span className="mt-5 font-serif text-xs tracking-[0.18em] text-[#9B7B45]">
-              आयुष्मान (वर)
+              वर (आयुष्मान)
             </span>
-            <h4 className="font-display text-3xl text-[#711F2C] mt-1">{COUPLE.groomFull}</h4>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#55402E] max-w-xs">
-              सुपुत्र — {FAMILY_INVITE.hostsTop}
+            <h4 className="font-display text-3xl text-[#711F2C] mt-1">{COUPLE.groomFormal}</h4>
+            <p className="mt-1.5 text-xs sm:text-sm text-[#711F2C] font-medium max-w-xs">
+              {FAMILY_INVITE.hostsTop}
+            </p>
+            <p className="mt-1 text-xs text-[#55402E] max-w-xs">
+              {COUPLE.groomAddress}
             </p>
           </div>
         </motion.div>
@@ -346,7 +349,7 @@ export function MeetTheCoupleShowcase() {
             <div className="relative z-10 aspect-[4/5] rounded-xl overflow-hidden border border-[#C5A46D]/35">
               <img
                 src="/images/event-wedding.jpg"
-                alt="आरव और अनन्या के विवाह का पावन पल"
+                alt="स्वप्निल और तपस्वी के विवाह का पावन पल"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
@@ -376,11 +379,14 @@ export function MeetTheCoupleShowcase() {
               />
             </div>
             <span className="mt-5 font-serif text-xs tracking-[0.18em] text-[#9B7B45]">
-              आयुष्मती (वधू)
+              वधू (सौभाग्यवती)
             </span>
-            <h4 className="font-display text-3xl text-[#711F2C] mt-1">{COUPLE.brideFull}</h4>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#55402E] max-w-xs">
-              सुपुत्री — {FAMILY_INVITE.hostsBottom}
+            <h4 className="font-display text-3xl text-[#711F2C] mt-1">{COUPLE.brideFormal}</h4>
+            <p className="mt-1.5 text-xs sm:text-sm text-[#711F2C] font-medium max-w-xs">
+              {FAMILY_INVITE.hostsBottom}
+            </p>
+            <p className="mt-1 text-xs text-[#55402E] max-w-xs">
+              {COUPLE.brideAddress}
             </p>
           </div>
         </motion.div>

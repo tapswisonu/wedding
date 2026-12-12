@@ -48,8 +48,8 @@ export default function InvitationCard({ stage = 'idle' }) {
           aria-hidden="true"
         />
 
-        <h2 className="font-display text-2xl sm:text-3xl text-[#711F2C]">
-          {COUPLE.groom} <span className="text-[#C5A46D] mx-1">संग</span> {COUPLE.bride}
+        <h2 className="font-display text-xl sm:text-2xl text-[#711F2C]">
+          {COUPLE.groomFormal} <span className="text-[#C5A46D] mx-1">परिणय</span> {COUPLE.brideFormal}
         </h2>
         <p className="mt-1 font-serif text-xs sm:text-sm text-[#55402E]">
           {COUPLE.weddingDateDisplay} • {COUPLE.city}

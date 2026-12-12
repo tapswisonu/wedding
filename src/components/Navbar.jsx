@@ -35,10 +35,10 @@ export default function Navbar({ onReplayIntro }) {
         <a
           href="#hero"
           className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] rounded-full shrink-0"
-          aria-label="आरव एवं अनन्या मुख्य पृष्ठ"
+          aria-label="स्वप्निल एवं तपस्वी मुख्य पृष्ठ"
         >
-          <span className="w-10 h-10 rounded-full flex items-center justify-center border border-[#C5A46D] text-[#711F2C] bg-[#FAF6EE] font-display text-sm">
-            आ<span className="text-[#C5A46D] mx-0.5">&amp;</span>अ
+          <span className="w-10 h-10 rounded-full flex items-center justify-center border border-[#C5A46D] text-[#711F2C] bg-[#FAF6EE] font-display text-xs">
+            स्व<span className="text-[#C5A46D] mx-0.5">&amp;</span>त
           </span>
           <span className="hidden sm:inline font-display text-lg text-[#711F2C]">
             {COUPLE.groom} एवं {COUPLE.bride}

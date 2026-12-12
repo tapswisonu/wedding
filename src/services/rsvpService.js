@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'aarav_ananya_rsvps_v1';
+const STORAGE_KEY = 'swapnil_tapswi_rsvps_v1';
 
 /**
  * Validates RSVP form inputs and returns an errors map in Hindi.

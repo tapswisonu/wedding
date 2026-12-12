@@ -89,7 +89,7 @@ export default function RsvpSection() {
                 </h3>
                 <p className="text-sm sm:text-base text-[#55402E] max-w-md mx-auto leading-relaxed">
                   {confirmedData.attendance === 'accept'
-                    ? `७ मई २०२७ को उदयपुर में आपके (${confirmedData.guests} अतिथि) पावन स्वागत की हमें अत्यंत प्रसन्नता रहेगी।`
+                    ? `७ मई २०२७ को ग्राम हीशामपुर (चन्दवक-डोभी), जौनपुर में आपके (${confirmedData.guests} अतिथि) पावन स्वागत की हमें अत्यंत प्रसन्नता रहेगी।`
                     : 'सूचित करने के लिए हृदय से धन्यवाद। हम आपकी उपस्थिति को याद करेंगे और आपके स्नेह व आशीर्वाद के आभारी हैं।'}
                 </p>
                 {confirmedData.message && (

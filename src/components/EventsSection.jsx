@@ -30,15 +30,15 @@ export default function EventsSection() {
     >
       <div className="max-w-7xl mx-auto">
         <SectionHeading
-          eyebrow="पावन रस्में एवं उत्सव"
+          eyebrow="पावन रस्में एवं मांगलिक कार्यक्रम"
           title="विवाह कार्यक्रम"
-          subtitle="झीलों की नगरी उदयपुर में चार दिवसीय परंपरा, संगीत, पुष्प उत्सव और पावन सात फेरों का मंगलमय संगम।"
+          subtitle="आज़मगढ़ से जौनपुर तक पारंपरिक लोक रीतियों, तिलकोत्सव, हल्दी-मटमंगरा और पावन सात फेरों का मंगलमय कार्यक्रम।"
         />
 
         <div className="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
           {WEDDING_EVENTS.map((event, index) => {
             const IconComponent = ICON_MAP[event.iconName] || Sparkles;
-            const spanClass = event.featured ? 'md:col-span-2 lg:col-span-2' : '';
+            const spanClass = '';
 
             return (
               <motion.article

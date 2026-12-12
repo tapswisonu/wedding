@@ -22,7 +22,7 @@ const HERO_REEL_FRAMES = [
   },
   {
     src: '/images/gallery-prewedding.jpg',
-    alt: 'महल के मेहराबों तले साथ चलते आरव और अनन्या',
+    alt: 'महल के मेहराबों तले साथ चलते स्वप्निल और तपस्वी',
     fromScale: 1.04,
     toScale: 1.12,
     toX: -8,
@@ -127,11 +127,11 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.95, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight leading-[1.12] text-[#711F2C]"
+          className="font-display text-4xl sm:text-7xl md:text-8xl font-normal tracking-tight leading-[1.14] text-[#711F2C]"
         >
-          <span className="block">{COUPLE.groomFull}</span>
-          <span className="block my-2 font-serif text-2xl sm:text-3xl text-[#C5A46D]">संग</span>
-          <span className="block">{COUPLE.brideFull}</span>
+          <span className="block">{COUPLE.groomFormal}</span>
+          <span className="block my-2 font-serif text-2xl sm:text-3xl text-[#C5A46D]">परिणय</span>
+          <span className="block">{COUPLE.brideFormal}</span>
         </motion.h1>
 
         <motion.p

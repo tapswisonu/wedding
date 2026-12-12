@@ -14,15 +14,15 @@ export default function InvitationSection() {
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Aarav & Ananya Wedding//HI',
+      'PRODID:-//Swapnil & Tapswi Wedding//HI',
       'BEGIN:VEVENT',
-      'UID:aarav-ananya-20270507@wedding',
-      'DTSTAMP:20261211T120000Z',
+      'UID:swapnil-tapswi-20270507@wedding',
+      'DTSTAMP:20261212T120000Z',
       'DTSTART:20270507T130000Z',
-      'DTEND:20270507T183000Z',
-      `SUMMARY:${COUPLE.groom} एवं ${COUPLE.bride} — शाही शुभ विवाह समारोह`,
-      `LOCATION:${COUPLE.venueName}, ${COUPLE.venueAddress}`,
-      `DESCRIPTION:${COUPLE.tagline} — शर्मा एवं कपूर परिवार की ओर से उदयपुर में सादर आमंत्रण।`,
+      'DTEND:20270508T060000Z',
+      `SUMMARY:${COUPLE.groomFormal} परिणय ${COUPLE.brideFormal} — शुभ विवाह`,
+      `LOCATION:${COUPLE.venueAddress}`,
+      `DESCRIPTION:${COUPLE.tagline} — यादव परिवार की ओर से ग्राम हीशामपुर, चन्दवक-डोभी, जौनपुर में सादर आमंत्रण।`,
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');
@@ -31,7 +31,7 @@ export default function InvitationSection() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'Aarav-Ananya-Shubh-Vivah-7-May-2027.ics';
+    link.download = 'Swapnil-Tapswi-Shubh-Vivah-7-May-2027.ics';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

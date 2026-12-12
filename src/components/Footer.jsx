@@ -111,7 +111,7 @@ export default function Footer({ onReplayIntro, onReplayVideo }) {
             <InstagramIcon className="w-4 h-4" />
           </a>
           <a
-            href="mailto:celebrate@aaravananya2027.com"
+            href="mailto:vivah@swapniltapswi2027.com"
             aria-label="विवाह सहायता ईमेल"
             className="w-10 h-10 rounded-full border border-[#E7C983]/45 flex items-center justify-center text-[#F3EBE1] hover:bg-[#C5A059] hover:text-[#2D0D14] transition-colors duration-300"
           >
