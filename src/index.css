@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F8F3E9;
+  --color-ivory-warm: #FDF8F4;
+  --color-beige-soft: #EFE6D6;
+  --color-beige-deep: #E4D6C1;
+  --color-champagne: #C5A46D;
+  --color-gold-muted: #B68B4C;
+  --color-gold-dark: #8C6630;
+  --color-dusty-rose: #C88A8E;
+  --color-rose-soft: #F3D9DC;
+  --color-maroon: #711F2C;
+  --color-maroon-deep: #570E19;
+  --color-crimson-paper: #6E0F1D;
+  --color-ink: #55402E;
+  --color-ink-muted: #755C48;
+
+  --font-serif: "Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+  --font-display: "Yatra One", "Rozha One", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FDF8F4;
+    color: #55402E;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #FDF8F4;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom royal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FDF8F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #C5A46D 0%, #711F2C 100%);
+  border-radius: 9999px;
+}
+
+/* Tactile handmade ivory cotton-paper texture for envelope & real cards */
+.ivory-paper-texture {
+  background-color: #F4EDE0;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.85) 0%, transparent 48%),
+    radial-gradient(circle at 80% 85%, rgba(223, 208, 184, 0.65) 0%, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(85, 64, 46, 0.015) 0px,
+      rgba(85, 64, 46, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(182, 139, 76, 0.014) 0px,
+      rgba(182, 139, 76, 0.014) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Physical layered cardstock aesthetic with beveled light edge & natural depth */
+.real-embossed-card {
+  background-color: #F7F1E5;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.88) 0%, transparent 52%),
+    radial-gradient(circle at 85% 90%, rgba(227, 213, 190, 0.65) 0%, transparent 58%),
+    repeating-linear-gradient(
+      12deg,
+      rgba(85, 64, 46, 0.012) 0px,
+      rgba(85, 64, 46, 0.012) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  border: 1px solid rgba(197, 164, 109, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 6px rgba(247, 241, 229, 0.72),
+    inset 0 0 0 7px rgba(197, 164, 109, 0.34),
+    0 20px 45px rgba(72, 50, 32, 0.14),
+    0 4px 12px rgba(72, 50, 32, 0.08);
+}
+
+/* Subtle blush-ivory Mughal damask motif backdrop */
+.damask-backdrop {
+  background-color: #FDF7F3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none'%3E%3Cg fill='%23E8D7CE' fill-opacity='0.34'%3E%3Cpath d='M48 12 C54 22 54 30 48 38 C42 30 42 22 48 12 Z'/%3E%3Cpath d='M48 38 C38 34 32 26 34 18 C42 20 46 28 48 38 Z'/%3E%3Cpath d='M48 38 C58 34 64 26 62 18 C54 20 50 28 48 38 Z'/%3E%3Cpath d='M48 40 C55 48 55 58 48 66 C41 58 41 48 48 40 Z'/%3E%3Ccircle cx='48' cy='74' r='3'/%3E%3Ccircle cx='12' cy='48' r='2.5'/%3E%3Ccircle cx='84' cy='48' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 88px 88px;
+}
+
+/* Deep crimson handmade velvet-fiber paper with gold flecks */
+.crimson-handmade-paper {
+  background-color: #6B0E1C;
+  background-image:
+    radial-gradient(circle at 20% 28%, rgba(145, 28, 44, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 80% 72%, rgba(62, 6, 15, 0.65) 0%, transparent 50%),
+    repeating-linear-gradient(
+      32deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -42deg,
+      rgba(25, 4, 8, 0.14) 0px,
+      rgba(25, 4, 8, 0.14) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+/* Delicate section paper overlay */
+.royal-paper-bg {
+  background-color: #FDF8F4;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(197, 164, 109, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(232, 221, 204, 0.45) 0%, transparent 45%);
+}
+
+/* Gold shimmer text gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #9B7B45 0%, #C5A46D 35%, #E7CE9B 50%, #C5A46D 75%, #8D6B35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ornate double border frame */
+.gold-double-frame {
+  box-shadow:
+    inset 0 0 0 1px rgba(197, 164, 109, 0.5),
+    inset 0 0 0 6px #FDF8F4,
+    inset 0 0 0 7px rgba(197, 164, 109, 0.28);
+}
