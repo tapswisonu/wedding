@@ -2,49 +2,47 @@ import React, { useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import MainWeddingWebsite from './components/MainWeddingWebsite';
 import ShubhAarambhVideo from './components/ShubhAarambhVideo';
-import WeddingIntro from './components/WeddingIntro';
+
+const VIDEO_SEEN_KEY = 'shubh_aarambh_video_seen_v1';
 
 export default function App() {
-  // Flow: 'video' (Shubh Aarambh) -> 'envelope' (Ganesh Seal Envelope) -> 'website' (Main Wedding Site)
-  const [flowStage, setFlowStage] = useState('video');
+  // Flow: 'video' (plays only on first visit) -> 'website' (Main Wedding Website)
+  const [showVideo, setShowVideo] = useState(() => {
+    try {
+      return sessionStorage.getItem(VIDEO_SEEN_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
   const [replayNonce, setReplayNonce] = useState(0);
 
-  const handleReplayEnvelope = () => {
+  const handleVideoComplete = () => {
+    try {
+      sessionStorage.setItem(VIDEO_SEEN_KEY, '1');
+    } catch {
+      // Ignore storage errors
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
-    setReplayNonce((n) => n + 1);
-    setFlowStage('envelope');
+    setShowVideo(false);
   };
 
   const handleReplayVideo = () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     setReplayNonce((n) => n + 1);
-    setFlowStage('video');
+    setShowVideo(true);
   };
 
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait">
-        {flowStage === 'video' && (
+        {showVideo ? (
           <ShubhAarambhVideo
             key={`video-${replayNonce}`}
-            onComplete={() => setFlowStage('envelope')}
+            onComplete={handleVideoComplete}
           />
-        )}
-
-        {flowStage === 'envelope' && (
-          <WeddingIntro
-            key={`envelope-${replayNonce}`}
-            onComplete={() => {
-              window.scrollTo({ top: 0, behavior: 'instant' });
-              setFlowStage('website');
-            }}
-          />
-        )}
-
-        {flowStage === 'website' && (
+        ) : (
           <MainWeddingWebsite
             key="main-website"
-            onReplayIntro={handleReplayEnvelope}
             onReplayVideo={handleReplayVideo}
           />
         )}

@@ -106,26 +106,14 @@
   background-size: 88px 88px;
 }
 
-/* Deep crimson handmade velvet-fiber paper with gold flecks */
+/* Deep crimson handmade velvet-fiber paper with real `/assets/red-bg.webp` texture */
 .crimson-handmade-paper {
   background-color: #6B0E1C;
   background-image:
-    radial-gradient(circle at 20% 28%, rgba(145, 28, 44, 0.55) 0%, transparent 45%),
-    radial-gradient(circle at 80% 72%, rgba(62, 6, 15, 0.65) 0%, transparent 50%),
-    repeating-linear-gradient(
-      32deg,
-      rgba(255, 255, 255, 0.018) 0px,
-      rgba(255, 255, 255, 0.018) 1px,
-      transparent 1px,
-      transparent 6px
-    ),
-    repeating-linear-gradient(
-      -42deg,
-      rgba(25, 4, 8, 0.14) 0px,
-      rgba(25, 4, 8, 0.14) 1px,
-      transparent 1px,
-      transparent 7px
-    );
+    radial-gradient(circle at 50% 45%, rgba(125, 16, 32, 0.28) 0%, rgba(45, 5, 12, 0.52) 100%),
+    url('/assets/red-bg.webp');
+  background-size: cover;
+  background-position: center;
 }
 
 /* Delicate section paper overlay */
@@ -142,6 +130,24 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* 6-frame white dove wing-flap sprite animation (1024x341 => 6 slots of ~170x341) */
+@keyframes doveFlap {
+  0% { background-position: 0% 0%; }
+  16.67% { background-position: 20% 0%; }
+  33.33% { background-position: 40% 0%; }
+  50% { background-position: 60% 0%; }
+  66.67% { background-position: 80% 0%; }
+  83.33% { background-position: 100% 0%; }
+  100% { background-position: 0% 0%; }
+}
+
+.dove-sprite-flap {
+  background-image: url('/assets/dove-sprite.webp');
+  background-size: 600% 100%;
+  background-repeat: no-repeat;
+  animation: doveFlap 0.9s step-end infinite;
 }
 
 /* Ornate double border frame */

@@ -2,34 +2,23 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, CalendarPlus, Check, Clock, MapPin, RotateCcw } from 'lucide-react';
 import { COUPLE, FAMILY_INVITE, WEDDING_EVENTS } from '../data/weddingData';
-import { CardFloralEmbossing, CornerFloralLantern, TornPaperEdge } from './OrnamentalMotifs';
+import {
+  CardFloralEmbossing,
+  CornerFloralLantern,
+  MonogramWaxStamp,
+  RoyalCirclePortrait,
+  TornPaperEdge,
+} from './OrnamentalMotifs';
 
 /**
- * Crimson Handmade Velvet-Fiber "Save The Date" section with gold flecks and circular crimson-gold PULL seal.
+ * Crimson Handmade Velvet-Fiber "Save The Date" section using `/assets/red-bg.webp` and `/assets/pull-seal.webp`.
  */
 export function SaveTheDateCrimsonSection({ onDownloadIcs }) {
   const [revealed, setRevealed] = useState(false);
 
-  const goldFlecks = Array.from({ length: 24 }).map((_, i) => ({
-    id: i,
-    left: `${(i * 13 + 5) % 94}%`,
-    top: `${(i * 19 + 8) % 88}%`,
-    size: 2 + (i % 3) * 1.5,
-  }));
-
   return (
     <div className="relative w-full crimson-handmade-paper text-[#FDF8F4] pt-16 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <TornPaperEdge fill="#FDF7F3" flip className="absolute top-0 inset-x-0 z-10" />
-
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        {goldFlecks.map((f) => (
-          <span
-            key={f.id}
-            style={{ left: f.left, top: f.top, width: f.size, height: f.size }}
-            className="absolute rounded-full bg-[#E6C77E]/45 rotate-45"
-          />
-        ))}
-      </div>
 
       <div className="relative z-10 max-w-3xl mx-auto text-center">
         <p className="font-serif italic text-xl sm:text-2xl text-[#E7CE9B]">एक मधुर सरप्राइज़</p>
@@ -38,8 +27,8 @@ export function SaveTheDateCrimsonSection({ onDownloadIcs }) {
           इस मोहर के पीछे वह पावन तिथि छिपी है जो हमारे अनंत साथ की शुरुआत करेगी। नीचे खींचें या स्पर्श करें।
         </p>
 
-        {/* Real Embossed Parchment Card with Gold String & Crimson/Gold Seal */}
-        <div className="mt-10 mx-auto w-full max-w-[540px] min-h-[270px] rounded-2xl real-embossed-card p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
+        {/* Real Embossed Parchment Card with Gold String & Real `/assets/pull-seal.webp` */}
+        <div className="mt-10 mx-auto w-full max-w-[540px] min-h-[290px] rounded-2xl real-embossed-card p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
           <CardFloralEmbossing />
 
           <AnimatePresence mode="wait">
@@ -68,29 +57,17 @@ export function SaveTheDateCrimsonSection({ onDownloadIcs }) {
                   onClick={() => setRevealed(true)}
                   whileHover={{ scale: 1.06 }}
                   whileTap={{ scale: 0.94 }}
-                  aria-label="शुभ तिथि देखने के लिए नीचे खींचें या स्पर्श करें"
-                  className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-[#8F1926] via-[#6D0E1B] to-[#4A0710] border-[3px] border-[#DFBC76] shadow-[0_14px_30px_rgba(68,9,17,0.45)] flex flex-col items-center justify-center cursor-grab active:cursor-grabbing select-none"
+                  aria-label="शुभ तिथि देखने के लिए नीचे खींचें या PULL मोहर पर स्पर्श करें"
+                  className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D]"
                 >
-                  <span
-                    className="pointer-events-none absolute inset-1.5 rounded-full border border-[#F5DDA7]/55"
-                    aria-hidden="true"
+                  <img
+                    src="/assets/pull-seal.webp"
+                    alt="PULL"
+                    className="w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(68,9,17,0.45)] pointer-events-none"
                   />
-                  <svg viewBox="0 0 32 16" className="w-6 h-3 text-[#F5DDA7] mb-0.5" fill="none" aria-hidden="true">
-                    <path d="M16 2 C18 6 18 10 16 13 C14 10 14 6 16 2 Z" stroke="currentColor" strokeWidth="1.3" />
-                    <path d="M16 13 C11 12 8 8 9 4 C13 6 15 9 16 13 Z" stroke="currentColor" strokeWidth="1.2" />
-                    <path d="M16 13 C21 12 24 8 23 4 C19 6 17 9 16 13 Z" stroke="currentColor" strokeWidth="1.2" />
-                  </svg>
-                  <span className="font-display text-lg sm:text-xl text-[#F8E4B4]">
-                    खोलें
-                  </span>
-                  <svg viewBox="0 0 32 10" className="w-5 h-2 text-[#F5DDA7] mt-0.5" fill="currentColor" aria-hidden="true">
-                    <circle cx="16" cy="5" r="2" />
-                    <circle cx="9" cy="5" r="1.2" />
-                    <circle cx="23" cy="5" r="1.2" />
-                  </svg>
                 </motion.button>
 
-                <p className="mt-5 font-serif text-xs sm:text-sm text-[#711F2C]">
+                <p className="mt-4 font-serif text-xs sm:text-sm text-[#711F2C]">
                   नीचे खींचें या मोहर पर स्पर्श करें
                 </p>
               </motion.div>
@@ -101,8 +78,9 @@ export function SaveTheDateCrimsonSection({ onDownloadIcs }) {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 text-center space-y-3 py-2"
+                className="relative z-10 text-center space-y-2.5 py-2 flex flex-col items-center"
               >
+                <MonogramWaxStamp size="sm" />
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#711F2C] font-serif text-xs text-[#F8E4B4]">
                   <Check className="w-3 h-3" />
                   शुभ विवाह तिथि
@@ -264,17 +242,32 @@ export function WeddingFunctionsBookletCard() {
 }
 
 /**
- * "Meet The Couple" in Hindi with Corner Floral Lanterns & Real Embossed Polaroid Card.
+ * "Meet The Couple" in exact 2-column circular portrait layout matching Screenshot 2:
+ * Top & bottom corner floral garlands, side-by-side RoyalCirclePortrait frames directly on damask backdrop,
+ * and delicate centered floral divider between Groom & Bride.
  */
 export function MeetTheCoupleShowcase() {
-  const bulbs = [10, 26, 42, 58, 74, 90];
-
   return (
-    <div className="relative mt-16 sm:mt-20 pt-16 pb-6 border-t border-[#C5A46D]/25">
-      <CornerFloralLantern side="left" className="hidden sm:block absolute top-4 left-0 opacity-90" />
-      <CornerFloralLantern side="right" className="hidden sm:block absolute top-4 right-0 opacity-90" />
+    <div className="relative mt-16 sm:mt-24 pt-12 pb-20 sm:pb-24">
+      {/* Top Corner Floral Lanterns */}
+      <CornerFloralLantern side="left" className="hidden sm:block absolute top-0 left-0 opacity-95" />
+      <CornerFloralLantern side="right" className="hidden sm:block absolute top-0 right-0 opacity-95" />
 
-      <div className="relative z-10 text-center max-w-xl mx-auto">
+      {/* Bottom Corner Botanical Garlands */}
+      <img
+        src="/assets/corner-floral.webp"
+        alt=""
+        aria-hidden="true"
+        className="hidden sm:block pointer-events-none select-none absolute bottom-0 left-0 w-36 lg:w-44 scale-y-[-1] opacity-90"
+      />
+      <img
+        src="/assets/corner-floral.webp"
+        alt=""
+        aria-hidden="true"
+        className="hidden sm:block pointer-events-none select-none absolute bottom-0 right-0 w-36 lg:w-44 scale-[-1] opacity-90"
+      />
+
+      <div className="relative z-10 text-center max-w-xl mx-auto px-4">
         <p className="font-serif italic text-xl sm:text-2xl text-[#B68B4C]">आइए जानें हमारे बारे में</p>
         <h3 className="font-display text-4xl sm:text-5xl text-[#711F2C] mt-1">वर-वधू परिचय</h3>
         <p className="mt-3 text-sm text-[#55402E]">
@@ -283,112 +276,81 @@ export function MeetTheCoupleShowcase() {
         </p>
       </div>
 
-      <div className="relative z-10 mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Groom Embossed Card */}
+      {/* Side-by-Side Royal Diamond-Gold Circular Portraits directly on Damask Backdrop */}
+      <div className="relative z-10 mt-12 max-w-5xl mx-auto px-4 grid grid-cols-1 md:grid-cols-11 gap-10 md:gap-4 items-center">
+        {/* Groom */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
-          className="lg:col-span-4 relative rounded-3xl real-embossed-card p-6 sm:p-7 text-center flex flex-col items-center overflow-hidden"
+          transition={{ duration: 0.75 }}
+          className="md:col-span-5 group text-center flex flex-col items-center"
         >
-          <CardFloralEmbossing />
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1.5 border-2 border-[#C5A46D]/70 bg-[#FDF8F4] shadow-[0_18px_40px_rgba(85,64,46,0.12)] overflow-hidden">
-              <img
-                src="/images/gallery-prewedding.jpg"
-                alt={COUPLE.groomFull}
-                loading="lazy"
-                className="w-full h-full object-cover object-top rounded-full"
-              />
-            </div>
-            <span className="mt-5 font-serif text-xs tracking-[0.18em] text-[#9B7B45]">
-              वर (आयुष्मान)
-            </span>
-            <h4 className="font-display text-3xl text-[#711F2C] mt-1">{COUPLE.groomFormal}</h4>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#711F2C] font-medium max-w-xs">
-              {FAMILY_INVITE.hostsTop}
-            </p>
-            <p className="mt-1 text-xs text-[#55402E] max-w-xs">
-              {COUPLE.groomAddress}
-            </p>
-          </div>
+          <RoyalCirclePortrait
+            src="/images/gallery-prewedding.jpg"
+            alt={COUPLE.groomFull}
+            sizeClass="w-60 h-60 sm:w-72 sm:h-72"
+          />
+          <span className="mt-5 font-serif text-xs tracking-[0.22em] uppercase text-[#9B7B45]">
+            वर (आयुष्मान)
+          </span>
+          <h4 className="font-display text-3xl sm:text-4xl text-[#711F2C] mt-1">
+            {COUPLE.groomFormal}
+          </h4>
+          <p className="mt-1.5 text-xs sm:text-sm text-[#711F2C] font-medium">
+            {FAMILY_INVITE.hostsTop}
+          </p>
+          <p className="mt-1 text-xs text-[#55402E] max-w-xs">
+            {COUPLE.groomAddress}
+          </p>
         </motion.div>
 
-        {/* Center Warm Fairy-Light Polaroid Frame */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
-          className="lg:col-span-4 relative py-6 flex flex-col items-center"
-        >
-          <div className="relative w-full max-w-[300px] h-8 -mb-3 z-20" aria-hidden="true">
-            <svg viewBox="0 0 300 32" className="w-full h-full overflow-visible">
-              <path d="M0 8 Q150 28 300 8" stroke="#755C48" strokeWidth="1.2" fill="none" />
-              {bulbs.map((x, idx) => (
-                <g key={x} transform={`translate(${x * 3}, ${14 + (idx === 2 || idx === 3 ? 4 : 0)})`}>
-                  <motion.circle
-                    r="11"
-                    fill="#FFE082"
-                    animate={{ opacity: [0.3, 0.75, 0.35, 0.78, 0.3] }}
-                    transition={{ duration: 2.2, delay: idx * 0.25, repeat: Infinity }}
-                  />
-                  <rect x="-2.5" y="-6" width="5" height="4" rx="1" fill="#8C735B" />
-                  <ellipse cx="0" cy="2" rx="4" ry="5.5" fill="#FFF8DC" stroke="#FBBF24" strokeWidth="1" />
-                </g>
-              ))}
-            </svg>
-          </div>
-
-          <motion.div
-            whileHover={{ rotate: 0, scale: 1.02 }}
-            className="relative -rotate-2 transition-transform duration-500 real-embossed-card p-3 pb-7 rounded-2xl max-w-[290px] w-full overflow-hidden"
-          >
-            <CardFloralEmbossing />
-            <div className="relative z-10 aspect-[4/5] rounded-xl overflow-hidden border border-[#C5A46D]/35">
-              <img
-                src="/images/event-wedding.jpg"
-                alt="स्वप्निल और तपस्वी के विवाह का पावन पल"
-                loading="lazy"
-                className="w-full h-full object-cover"
+        {/* Center Delicate Floral & Vertical Hairline Divider matching Screenshot 2 */}
+        <div className="hidden md:flex md:col-span-1 flex-col items-center justify-center h-64" aria-hidden="true">
+          <span className="w-[1px] flex-1 bg-gradient-to-b from-transparent to-[#C5A46D]/45" />
+          <svg viewBox="0 0 36 36" className="w-7 h-7 my-3 text-[#C5A46D]" fill="none">
+            <circle cx="18" cy="18" r="2.8" fill="currentColor" />
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+              <ellipse
+                key={deg}
+                cx={18 + Math.cos((deg * Math.PI) / 180) * 8}
+                cy={18 + Math.sin((deg * Math.PI) / 180) * 8}
+                rx="3.2"
+                ry="1.8"
+                transform={`rotate(${deg} ${18 + Math.cos((deg * Math.PI) / 180) * 8} ${18 + Math.sin((deg * Math.PI) / 180) * 8})`}
+                stroke="currentColor"
+                strokeWidth="1"
               />
-            </div>
-            <p className="relative z-10 mt-4 text-center font-serif italic text-base text-[#711F2C]">
-              “दो आत्माएँ, एक सुंदर यात्रा — पावन मंत्रों और मोगरे की जयमाला में बँधी हुई।”
-            </p>
-          </motion.div>
-        </motion.div>
+            ))}
+          </svg>
+          <span className="w-[1px] flex-1 bg-gradient-to-t from-transparent to-[#C5A46D]/45" />
+        </div>
 
-        {/* Bride Embossed Card */}
+        {/* Bride */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="lg:col-span-4 relative rounded-3xl real-embossed-card p-6 sm:p-7 text-center flex flex-col items-center overflow-hidden"
+          transition={{ duration: 0.75, delay: 0.1 }}
+          className="md:col-span-5 group text-center flex flex-col items-center"
         >
-          <CardFloralEmbossing />
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1.5 border-2 border-[#C5A46D]/70 bg-[#FDF8F4] shadow-[0_18px_40px_rgba(85,64,46,0.12)] overflow-hidden">
-              <img
-                src="/images/story-proposal.jpg"
-                alt={COUPLE.brideFull}
-                loading="lazy"
-                className="w-full h-full object-cover object-top rounded-full"
-              />
-            </div>
-            <span className="mt-5 font-serif text-xs tracking-[0.18em] text-[#9B7B45]">
-              वधू (सौभाग्यवती)
-            </span>
-            <h4 className="font-display text-3xl text-[#711F2C] mt-1">{COUPLE.brideFormal}</h4>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#711F2C] font-medium max-w-xs">
-              {FAMILY_INVITE.hostsBottom}
-            </p>
-            <p className="mt-1 text-xs text-[#55402E] max-w-xs">
-              {COUPLE.brideAddress}
-            </p>
-          </div>
+          <RoyalCirclePortrait
+            src="/images/story-proposal.jpg"
+            alt={COUPLE.brideFull}
+            sizeClass="w-60 h-60 sm:w-72 sm:h-72"
+          />
+          <span className="mt-5 font-serif text-xs tracking-[0.22em] uppercase text-[#9B7B45]">
+            वधू (सौभाग्यवती)
+          </span>
+          <h4 className="font-display text-3xl sm:text-4xl text-[#711F2C] mt-1">
+            {COUPLE.brideFormal}
+          </h4>
+          <p className="mt-1.5 text-xs sm:text-sm text-[#711F2C] font-medium">
+            {FAMILY_INVITE.hostsBottom}
+          </p>
+          <p className="mt-1 text-xs text-[#55402E] max-w-xs">
+            {COUPLE.brideAddress}
+          </p>
         </motion.div>
       </div>
     </div>

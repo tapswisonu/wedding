@@ -42,7 +42,7 @@ export default function CountdownSection() {
   return (
     <section
       id="countdown"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#4D101B] via-[#6B1221] to-[#3E0B14] text-[#FDFBF7] overflow-hidden"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 crimson-handmade-paper text-[#FDFBF7] overflow-hidden"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.16)_0%,transparent_65%)]"

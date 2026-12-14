@@ -308,7 +308,82 @@ export function CardFloralEmbossing({ variant = 'corners', className = '' }) {
 }
 
 /**
- * Corner floral jasmine & blush-rose garland with real hanging golden brass lantern (`/assets/lantern.webp`).
+ * Crimson scalloped wax stamp (`/assets/wax-stamp-frame.webp`) with crisp white "S & T" monogram.
+ */
+export function MonogramWaxStamp({ size = 'md', className = '' }) {
+  const dims =
+    size === 'lg'
+      ? 'w-28 h-28 sm:w-32 sm:h-32'
+      : size === 'sm'
+        ? 'w-16 h-16 sm:w-20 sm:h-20'
+        : 'w-24 h-24 sm:w-28 sm:h-28';
+
+  const textSize =
+    size === 'lg'
+      ? 'text-2xl sm:text-3xl'
+      : size === 'sm'
+        ? 'text-sm sm:text-base'
+        : 'text-xl sm:text-2xl';
+
+  return (
+    <div
+      className={`relative inline-flex items-center justify-center select-none ${dims} ${className}`}
+      aria-label="S and T Wedding Monogram Stamp"
+    >
+      <img
+        src="/assets/wax-stamp-frame.webp"
+        alt=""
+        aria-hidden="true"
+        className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(62,10,16,0.38)]"
+      />
+      <span
+        className={`absolute inset-0 flex items-center justify-center font-serif font-semibold tracking-wider text-[#FFFFFF] drop-shadow-[0_2px_4px_rgba(45,6,11,0.75)] ${textSize}`}
+        style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+      >
+        S<span className="text-[#F8E4B4] mx-0.5 text-[0.8em] italic">&amp;</span>T
+      </span>
+    </div>
+  );
+}
+
+/**
+ * Royal gold-and-diamond circular portrait frame (`/assets/circle-frame.png`).
+ */
+export function RoyalCirclePortrait({
+  src,
+  alt,
+  sizeClass = 'w-56 h-56 sm:w-64 sm:h-64',
+  objectPosition = 'object-top',
+  className = '',
+}) {
+  return (
+    <div className={`relative inline-flex items-center justify-center select-none ${sizeClass} ${className}`}>
+      {/* Circular cropped photo tucked cleanly inside the inner gold bevel */}
+      <div className="absolute inset-[17.5%] rounded-full overflow-hidden bg-[#EFE6D6]">
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className={`w-full h-full object-cover ${objectPosition} transition-transform duration-700 ease-out group-hover:scale-105`}
+        />
+      </div>
+
+      {/* Gold & Diamond Royal Circular Frame Overlay */}
+      <img
+        src="/assets/circle-frame.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="relative z-10 w-full h-full object-contain pointer-events-none drop-shadow-[0_14px_28px_rgba(85,64,46,0.22)]"
+      />
+    </div>
+  );
+}
+
+/**
+ * Corner floral jasmine & blush-rose garland (`/assets/corner-floral.webp`)
+ * with real hanging golden brass lantern (`/assets/lantern.webp`).
  */
 export function CornerFloralLantern({ side = 'left', className = '' }) {
   const isRight = side === 'right';
@@ -317,42 +392,13 @@ export function CornerFloralLantern({ side = 'left', className = '' }) {
       className={`pointer-events-none select-none ${isRight ? 'scale-x-[-1]' : ''} ${className}`}
       aria-hidden="true"
     >
-      <div className="relative w-28 h-40 sm:w-40 sm:h-56 lg:w-48 lg:h-64">
-        {/* Top Corner Floral Garland */}
-        <svg viewBox="0 0 180 95" className="relative z-10 w-full h-auto overflow-visible" fill="none">
-          <path d="M0 0 H152 C110 24 68 28 30 62 C18 78 10 90 0 98 Z" fill="#5D7336" fillOpacity="0.9" />
-          {[24, 54, 86, 118].map((x, idx) => (
-            <ellipse
-              key={x}
-              cx={x}
-              cy={18 + idx * 4}
-              rx="16"
-              ry="6"
-              transform={`rotate(${-15 + idx * 12} ${x} ${18 + idx * 4})`}
-              fill="#6E8A3D"
-            />
-          ))}
-          <g transform="translate(34, 28)">
-            <circle r="15" fill="#F6C8CA" stroke="#FDF8F4" strokeWidth="1.2" />
-            <circle r="9" fill="#E8A5AA" />
-            <circle r="4" fill="#FCE7A2" />
-          </g>
-          <g transform="translate(88, 22)">
-            <circle r="11" fill="#FFFDF9" stroke="#EED6C4" strokeWidth="1" />
-            <circle r="4.5" fill="#F5C26B" />
-          </g>
-          <g transform="translate(18, 60)">
-            <circle r="10" fill="#FFFDF9" stroke="#EED6C4" strokeWidth="1" />
-            <circle r="4" fill="#F5C26B" />
-          </g>
-        </svg>
-
+      <div className="relative w-36 h-44 sm:w-52 sm:h-60 lg:w-60 lg:h-68">
         {/* Swaying Real Golden Lantern (`/assets/lantern.webp`) */}
         <motion.div
           animate={{ rotate: [-2.4, 2.4, -2.4] }}
           transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
           style={{ transformOrigin: 'top center' }}
-          className="absolute top-6 left-8 sm:left-11 w-14 sm:w-20 lg:w-24"
+          className="absolute top-6 left-10 sm:left-14 w-14 sm:w-20 lg:w-22 z-10"
         >
           <motion.div
             animate={{ opacity: [0.35, 0.72, 0.35], scale: [0.95, 1.08, 0.95] }}
@@ -365,6 +411,13 @@ export function CornerFloralLantern({ side = 'left', className = '' }) {
             className="relative z-10 w-full h-auto drop-shadow-[0_12px_20px_rgba(85,64,46,0.28)]"
           />
         </motion.div>
+
+        {/* Real Corner Jasmine & Blush-Rose Garland (`/assets/corner-floral.webp`) */}
+        <img
+          src="/assets/corner-floral.webp"
+          alt=""
+          className="relative z-20 w-full h-auto object-contain drop-shadow-[0_8px_16px_rgba(85,64,46,0.18)]"
+        />
       </div>
     </div>
   );

@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUp, Film, Mail, MailOpen, Share2 } from 'lucide-react';
+import { ArrowUp, Film, Mail, Share2 } from 'lucide-react';
 import { COUPLE } from '../data/weddingData';
 import { AnimatedDiya } from './AnimatedDecorations';
-import { GoldLotusDivider } from './OrnamentalMotifs';
+import { GoldLotusDivider, MonogramWaxStamp } from './OrnamentalMotifs';
 
 function InstagramIcon({ className = 'w-4 h-4' }) {
   return (
@@ -73,17 +73,19 @@ function FallingFooterHearts() {
   );
 }
 
-export default function Footer({ onReplayIntro, onReplayVideo }) {
+export default function Footer({ onReplayVideo }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="relative bg-[#2D0D14] text-[#FDFBF7] pt-16 pb-12 px-4 sm:px-6 lg:px-8 border-t border-[#C5A059]/30 overflow-hidden">
+    <footer className="relative crimson-handmade-paper text-[#FDFBF7] pt-16 pb-12 px-4 sm:px-6 lg:px-8 border-t border-[#C5A059]/35 overflow-hidden">
       {/* Continuous Animated Falling Red & Pink Hearts */}
       <FallingFooterHearts />
 
       <div className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center">
+        <MonogramWaxStamp size="md" className="mb-3" />
+
         <p className="font-serif text-sm text-[#E7C983]">{COUPLE.hashtag}</p>
 
         <div className="mt-3 flex items-center justify-center gap-4 sm:gap-6">
@@ -153,16 +155,6 @@ export default function Footer({ onReplayIntro, onReplayVideo }) {
             >
               <Film className="w-3.5 h-3.5" />
               शुभ आरंभ वीडियो देखें
-            </button>
-          )}
-          {onReplayIntro && (
-            <button
-              type="button"
-              onClick={onReplayIntro}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E7C983]/50 bg-[#FDFBF7]/5 text-xs font-serif text-[#F8F3E9] hover:bg-[#C5A46D] hover:text-[#2D0D14] transition-all duration-300 cursor-pointer"
-            >
-              <MailOpen className="w-3.5 h-3.5" />
-              निमंत्रण लिफ़ाफ़ा पुनः देखें
             </button>
           )}
           <button

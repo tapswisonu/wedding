@@ -5,10 +5,8 @@ import { COUPLE } from '../data/weddingData';
 
 const NAV_LINKS = [
   { label: 'आशीर्वाद', href: '#blessings' },
-  { label: 'हमारी कहानी', href: '#story' },
   { label: 'समारोह', href: '#events' },
   { label: 'शुभ घड़ी', href: '#countdown' },
-  { label: 'चित्र दीर्घा', href: '#gallery' },
   { label: 'निमंत्रण', href: '#invitation' },
   { label: 'विवाह स्थल', href: '#location' },
 ];

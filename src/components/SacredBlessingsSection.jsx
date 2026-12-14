@@ -43,7 +43,7 @@ export default function SacredBlessingsSection() {
   return (
     <section
       id="blessings"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#3B0D15] via-[#4D131D] to-[#3B0D15] text-[#FDFBF7] overflow-hidden border-y border-[#E7C983]/30"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 crimson-handmade-paper text-[#FDFBF7] overflow-hidden border-y border-[#E7C983]/30"
     >
       <SwayingFloralToran className="absolute top-0 inset-x-0 z-20" />
       <CinematicPetalsAndSparks petalCount={0} sparkCount={18} />
