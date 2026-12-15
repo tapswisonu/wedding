@@ -2,15 +2,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import FallingRedPetals from './FallingRedPetals';
 import HeroSection from './HeroSection';
-import SacredBlessingsSection from './SacredBlessingsSection';
 import WeddingEvents from './WeddingEvents';
 import WeddingCountdown from './WeddingCountdown';
 import InvitationSection from './InvitationSection';
-import RSVP from './RSVP';
 import LocationSection from './LocationSection';
 import Footer from './Footer';
+import MusicPlayer from './MusicPlayer';
 
-export default function MainWeddingWebsite({ onReplayVideo }) {
+export default function MainWeddingWebsite({ guestName = '', onReplayVideo }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -23,17 +22,16 @@ export default function MainWeddingWebsite({ onReplayVideo }) {
       <FallingRedPetals />
 
       <main className="relative z-10 flex-1">
-        <HeroSection />
-        <InvitationSection />
-        <SacredBlessingsSection />
+        <HeroSection guestName={guestName} />
+        <InvitationSection guestName={guestName} />
         <WeddingEvents />
         <WeddingCountdown />
-        <RSVP />
         <LocationSection />
       </main>
       <div className="relative z-10">
-        <Footer onReplayVideo={onReplayVideo} />
+        <Footer guestName={guestName} onReplayVideo={onReplayVideo} />
       </div>
+      <MusicPlayer />
     </motion.div>
   );
 }

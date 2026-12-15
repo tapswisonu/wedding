@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
+import { getGuestDisplayName } from '../utils/guestUtils';
 
 /**
  * Full-screen Shubh Aarambh video opening screen.
  * Uses a single uncropped `<video>` element and transitions cleanly once via AnimatePresence.
  */
-export default function ShubhAarambhVideo({ onComplete }) {
+export default function ShubhAarambhVideo({ guestName, onComplete }) {
+  const displayName = getGuestDisplayName(guestName);
   const videoRef = useRef(null);
   const completedRef = useRef(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -108,6 +110,13 @@ export default function ShubhAarambhVideo({ onComplete }) {
             </>
           )}
         </button>
+      </div>
+
+      {/* Personalized Guest Badge */}
+      <div className="pointer-events-none absolute top-5 right-5 sm:top-7 sm:right-7 z-30">
+        <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1F090E]/75 backdrop-blur-md border border-[#C5A46D]/55 text-[#F8E4B4] text-xs sm:text-sm font-serif shadow-lg">
+          Dear {displayName} ❤️
+        </span>
       </div>
 
       {/* Skip Intro Button */}

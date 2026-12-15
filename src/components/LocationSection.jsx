@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Home, MapPin, Navigation, Plane, Train } from 'lucide-react';
 import { COUPLE } from '../data/weddingData';
-import { CardFloralEmbossing, SectionHeading } from './OrnamentalMotifs';
+import { SectionHeading } from './OrnamentalMotifs';
 
 export default function LocationSection() {
   return (
@@ -14,7 +14,7 @@ export default function LocationSection() {
         <SectionHeading
           eyebrow="यात्रा एवं विवाह स्थल"
           title="पावन विवाह एवं निवास स्थान"
-          subtitle="ग्राम हीशामपुर (चन्दवक - डोभी), ज़िला जौनपुर एवं ग्राम शेरपुर (निज़ामाबाद), ज़िला आज़मगढ़ में आपका हार्दिक स्वागत है।"
+          subtitle="ग्राम हिसामपुर (चन्दवक - डोभी), ज़िला जौनपुर एवं ग्राम शेरपुर (निज़ामाबाद), ज़िला आज़मगढ़ में आपका हार्दिक स्वागत है।"
         />
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -23,9 +23,18 @@ export default function LocationSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.75 }}
-            className="lg:col-span-5 relative rounded-3xl real-embossed-card p-7 sm:p-9 flex flex-col justify-between overflow-hidden"
+            className="lg:col-span-5 relative rounded-3xl bg-[#FDF9F4] border border-[#C5A46D]/55 shadow-[0_20px_45px_rgba(72,50,32,0.14)] px-9 py-12 sm:px-12 sm:py-14 flex flex-col justify-between overflow-hidden"
           >
-            <CardFloralEmbossing />
+            <img
+              src="/assets/location-card-frame.jpg"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-fill select-none pointer-events-none"
+            />
+            <div
+              className="pointer-events-none absolute inset-[9%] rounded-2xl bg-[#FDF9F4]/60"
+              aria-hidden="true"
+            />
 
             <div className="relative z-10">
               <span className="font-serif text-xs tracking-[0.14em] text-[#9B7B45]">
@@ -75,7 +84,7 @@ export default function LocationSection() {
                 className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#711F2C] text-[#FDF8F4] font-serif text-xs sm:text-sm hover:bg-[#570E19] shadow-md transition-colors duration-300"
               >
                 <Navigation className="w-4 h-4 text-[#E7CE9B]" />
-                हीशामपुर (जौनपुर) मार्ग
+                हिसामपुर (जौनपुर) मार्ग
               </a>
               <a
                 href={COUPLE.groomMapsUrl}
@@ -98,7 +107,7 @@ export default function LocationSection() {
           >
             <div className="relative w-full h-full min-h-[340px] sm:min-h-[420px] rounded-2xl overflow-hidden border border-[#C5A46D]/35">
               <iframe
-                title="हीशामपुर, चन्दवक-डोभी, जौनपुर का गूगल मैप्स मानचित्र"
+                title="हिसामपुर, चन्दवक-डोभी, जौनपुर का गूगल मैप्स मानचित्र"
                 src={COUPLE.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -107,7 +116,7 @@ export default function LocationSection() {
               />
               <div className="pointer-events-none absolute bottom-4 left-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FDF8F4]/92 backdrop-blur-sm border border-[#C5A46D]/50 text-xs font-medium text-[#711F2C] shadow-md">
                 <MapPin className="w-3.5 h-3.5 text-[#C5A46D]" />
-                हीशामपुर, चन्दवक - डोभी, जौनपुर
+                हिसामपुर, चन्दवक - डोभी, जौनपुर
               </div>
             </div>
           </motion.div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { COUPLE } from '../data/weddingData';
+import { getGuestDisplayName } from '../utils/guestUtils';
 import { CornerFloralLantern, TornPaperEdge } from './OrnamentalMotifs';
 
 /**
@@ -85,7 +86,12 @@ function AnimatedCoupleNames() {
   );
 }
 
-export default function HeroSection() {
+export default function HeroSection({ guestName = '' }) {
+  const displayName = getGuestDisplayName(guestName);
+  const invitedText = guestName
+    ? `Dear ${displayName} ❤️ • ${displayName}, You Are Cordially Invited!`
+    : 'Dear Guest ❤️ • You Are Cordially Invited!';
+
   return (
     <section
       id="hero"
@@ -126,6 +132,15 @@ export default function HeroSection() {
         />
 
         <motion.p
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.16 }}
+          className="mb-1 px-3.5 py-0.5 rounded-full bg-[#FFF8F0]/75 border border-[#C5A46D]/45 font-serif text-[11px] sm:text-xs text-[#711F2C] shadow-xs max-w-full truncate"
+        >
+          {invitedText}
+        </motion.p>
+
+        <motion.p
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.2 }}
@@ -136,14 +151,7 @@ export default function HeroSection() {
 
         <AnimatedCoupleNames />
 
-        <motion.p
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 1.05 }}
-          className="mt-0.5 font-serif text-[11px] sm:text-xs text-[#711F2C]/90 bg-[#FFF8F0]/65 backdrop-blur-[2px] px-3 py-0.5 rounded-full"
-        >
-          {COUPLE.weddingDateDisplay} • {COUPLE.venueName}, जौनपुर
-        </motion.p>
+       
       </div>
 
       {/* Bottom Torn Paper Transition & Scroll Prompt */}

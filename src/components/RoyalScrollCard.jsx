@@ -1,12 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { COUPLE, FAMILY_INVITE } from '../data/weddingData';
+import { getGuestDisplayName } from '../utils/guestUtils';
 
 /**
  * Clean Royal Scroll Patrika built directly on `/assets/scroll-frame.webp` & `/assets/ganesha-emblem.webp`,
  * matching the exact airy presentation from the reference screenshot.
  */
-export default function RoyalScrollCard() {
+export default function RoyalScrollCard({ guestName = '' }) {
+  const displayName = getGuestDisplayName(guestName);
   return (
     <motion.div
       initial={{ opacity: 0, y: 28 }}
@@ -32,6 +34,10 @@ export default function RoyalScrollCard() {
 
           <p className="font-serif text-[11px] sm:text-sm text-[#711F2C] font-semibold">
             {FAMILY_INVITE.sacredBlessing}
+          </p>
+
+          <p className="mt-1 font-serif text-[10px] sm:text-xs font-semibold text-[#8B3A4B]">
+            Dear {displayName} ❤️ — We Would Love to Celebrate With You!
           </p>
 
           <p className="mt-1.5 font-serif text-[10px] sm:text-xs text-[#9C5530] leading-relaxed max-w-xs">

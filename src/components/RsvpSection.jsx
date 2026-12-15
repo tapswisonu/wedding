@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, HeartHandshake, Loader2, Send } from 'lucide-react';
 import { submitRsvp, validateRsvpPayload } from '../services/rsvpService';
+import { getGuestDisplayName } from '../utils/guestUtils';
 import { CardFloralEmbossing, SectionHeading } from './OrnamentalMotifs';
 
 const INITIAL_FORM = {
@@ -12,12 +13,17 @@ const INITIAL_FORM = {
   message: '',
 };
 
-export default function RsvpSection() {
-  const [form, setForm] = useState(INITIAL_FORM);
+export default function RsvpSection({ guestName = '' }) {
+  const [form, setForm] = useState(() => ({
+    ...INITIAL_FORM,
+    name: guestName || '',
+  }));
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [confirmedData, setConfirmedData] = useState(null);
+
+  const displayName = getGuestDisplayName(guestName);
 
   const handleChange = (field) => (e) => {
     const value = e.target.value;
@@ -60,7 +66,7 @@ export default function RsvpSection() {
     >
       <div className="max-w-3xl mx-auto">
         <SectionHeading
-          eyebrow="कृपया १ अप्रैल २०२७ तक उत्तर दें"
+          eyebrow={`Dear ${displayName} ❤️ • कृपया १ अप्रैल २०२७ तक उत्तर दें`}
           title="उपस्थिति एवं आशीर्वाद"
           subtitle="आपकी गरिमामयी उपस्थिति ही हमारे लिए सबसे बड़ा उपहार है। कृपया अपनी उपस्थिति की पुष्टि करें ताकि हम आपके स्वागत की उत्तम व्यवस्था कर सकें।"
         />
@@ -89,7 +95,7 @@ export default function RsvpSection() {
                 </h3>
                 <p className="text-sm sm:text-base text-[#55402E] max-w-md mx-auto leading-relaxed">
                   {confirmedData.attendance === 'accept'
-                    ? `७ मई २०२७ को ग्राम हीशामपुर (चन्दवक-डोभी), जौनपुर में आपके (${confirmedData.guests} अतिथि) पावन स्वागत की हमें अत्यंत प्रसन्नता रहेगी।`
+                    ? `७ मई २०२७ को ग्राम हिसामपुर (चन्दवक-डोभी), जौनपुर में आपके (${confirmedData.guests} अतिथि) पावन स्वागत की हमें अत्यंत प्रसन्नता रहेगी।`
                     : 'सूचित करने के लिए हृदय से धन्यवाद। हम आपकी उपस्थिति को याद करेंगे और आपके स्नेह व आशीर्वाद के आभारी हैं।'}
                 </p>
                 {confirmedData.message && (

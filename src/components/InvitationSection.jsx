@@ -6,7 +6,7 @@ import {
 } from './InteractiveInvitationSuite';
 import RoyalScrollCard from './RoyalScrollCard';
 
-export default function InvitationSection() {
+export default function InvitationSection({ guestName = '' }) {
   const handleDownloadIcs = () => {
     const icsContent = [
       'BEGIN:VCALENDAR',
@@ -19,7 +19,7 @@ export default function InvitationSection() {
       'DTEND:20270508T060000Z',
       `SUMMARY:${COUPLE.groomFormal} परिणय ${COUPLE.brideFormal} — शुभ विवाह`,
       `LOCATION:${COUPLE.venueAddress}`,
-      `DESCRIPTION:${COUPLE.tagline} — यादव परिवार की ओर से ग्राम हीशामपुर, चन्दवक-डोभी, जौनपुर में सादर आमंत्रण।`,
+      `DESCRIPTION:${COUPLE.tagline} — यादव परिवार की ओर से ग्राम हिसामपुर, चन्दवक-डोभी, जौनपुर में सादर आमंत्रण।`,
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');
@@ -40,7 +40,7 @@ export default function InvitationSection() {
       {/* Airy Blush-Ivory Damask Band: Clean Royal Scroll Patrika + 2-Column Meet The Couple */}
       <div className="relative pt-14 sm:pt-20 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 damask-backdrop overflow-hidden">
         <div className="relative z-10 max-w-6xl mx-auto">
-          <RoyalScrollCard />
+          <RoyalScrollCard guestName={guestName} />
           <MeetTheCoupleShowcase />
         </div>
       </div>

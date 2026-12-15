@@ -4,7 +4,6 @@ import { MailOpen, Menu, X } from 'lucide-react';
 import { COUPLE } from '../data/weddingData';
 
 const NAV_LINKS = [
-  { label: 'आशीर्वाद', href: '#blessings' },
   { label: 'समारोह', href: '#events' },
   { label: 'शुभ घड़ी', href: '#countdown' },
   { label: 'निमंत्रण', href: '#invitation' },

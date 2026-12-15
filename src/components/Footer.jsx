@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUp, Film, Mail, Share2 } from 'lucide-react';
 import { COUPLE } from '../data/weddingData';
+import { getGuestDisplayName } from '../utils/guestUtils';
 import { AnimatedDiya } from './AnimatedDecorations';
 import { GoldLotusDivider, MonogramWaxStamp } from './OrnamentalMotifs';
 
@@ -73,7 +74,8 @@ function FallingFooterHearts() {
   );
 }
 
-export default function Footer({ onReplayVideo }) {
+export default function Footer({ guestName = '', onReplayVideo }) {
+  const displayName = getGuestDisplayName(guestName);
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -141,7 +143,10 @@ export default function Footer({ onReplayVideo }) {
           </button>
         </div>
 
-        <p className="mt-8 font-serif text-base sm:text-lg text-[#F7DF9C] tracking-wide">
+        <p className="mt-8 font-serif text-sm sm:text-base text-[#F3EBE1]/90">
+          Dear {displayName}, We Would Love to Celebrate Our Special Day With You! ❤️
+        </p>
+        <p className="mt-2 font-serif text-base sm:text-lg text-[#F7DF9C] tracking-wide">
           Two Hearts, One Soul, Forever Together ❤️
         </p>
         <p className="mt-1.5 text-xs text-[#F3EBE1]/70 font-light">प्रेम सहित निर्मित ❤️</p>

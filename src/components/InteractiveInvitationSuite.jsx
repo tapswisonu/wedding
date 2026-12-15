@@ -27,9 +27,14 @@ export function SaveTheDateCrimsonSection({ onDownloadIcs }) {
           इस मोहर के पीछे वह पावन तिथि छिपी है जो हमारे अनंत साथ की शुरुआत करेगी। नीचे खींचें या स्पर्श करें।
         </p>
 
-        {/* Real Embossed Parchment Card with Gold String & Real `/assets/pull-seal.webp` */}
-        <div className="mt-10 mx-auto w-full max-w-[540px] min-h-[290px] rounded-2xl real-embossed-card p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
-          <CardFloralEmbossing />
+        {/* Golden Botanical Frame Card (`/assets/pull-card-frame.jpg`) with Gold String & `/assets/pull-seal.webp` */}
+        <div className="mt-10 mx-auto w-full max-w-[560px] min-h-[345px] rounded-2xl bg-[#FDFBF7] shadow-[0_24px_55px_rgba(38,5,11,0.45)] border border-[#C5A46D]/60 px-10 py-10 sm:px-14 sm:py-12 flex flex-col items-center justify-center relative overflow-hidden">
+          <img
+            src="/assets/pull-card-frame.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-fill select-none pointer-events-none"
+          />
 
           <AnimatePresence mode="wait">
             {!revealed ? (
@@ -116,7 +121,7 @@ export function SaveTheDateCrimsonSection({ onDownloadIcs }) {
         </div>
       </div>
 
-      <TornPaperEdge fill="#FDF8F4" className="absolute bottom-0 inset-x-0 z-10" />
+      <TornPaperEdge fill="#FDF7F3" className="absolute bottom-0 inset-x-0 z-10" />
     </div>
   );
 }
@@ -227,10 +232,10 @@ export function WeddingFunctionsBookletCard() {
                 </div>
 
                 <a
-                  href="#rsvp"
+                  href="#location"
                   className="mt-5 block w-full text-center py-2.5 rounded-full bg-[#711F2C] text-[#F8F3E9] font-serif text-xs sm:text-sm hover:bg-[#53141E] transition-colors"
                 >
-                  समारोह हेतु स्वीकृति भेजें
+                  विवाह स्थल एवं दिशा-निर्देश देखें
                 </a>
               </div>
             </motion.div>
@@ -287,9 +292,10 @@ export function MeetTheCoupleShowcase() {
           className="md:col-span-5 group text-center flex flex-col items-center"
         >
           <RoyalCirclePortrait
-            src="/images/gallery-prewedding.jpg"
+            src="/images/groom.jpg"
             alt={COUPLE.groomFull}
             sizeClass="w-60 h-60 sm:w-72 sm:h-72"
+            objectPosition="object-[50%_12%]"
           />
           <span className="mt-5 font-serif text-xs tracking-[0.22em] uppercase text-[#9B7B45]">
             वर (आयुष्मान)
@@ -335,9 +341,10 @@ export function MeetTheCoupleShowcase() {
           className="md:col-span-5 group text-center flex flex-col items-center"
         >
           <RoyalCirclePortrait
-            src="/images/story-proposal.jpg"
+            src="/images/bride.jpg"
             alt={COUPLE.brideFull}
             sizeClass="w-60 h-60 sm:w-72 sm:h-72"
+            objectPosition="object-[50%_18%]"
           />
           <span className="mt-5 font-serif text-xs tracking-[0.22em] uppercase text-[#9B7B45]">
             वधू (सौभाग्यवती)
