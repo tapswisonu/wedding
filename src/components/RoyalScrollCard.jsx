@@ -1,18 +1,20 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { COUPLE, FAMILY_INVITE } from '../data/weddingData';
 import { getGuestDisplayName } from '../utils/guestUtils';
 
 /**
  * Clean Royal Scroll Patrika built directly on `/assets/scroll-frame.webp` & `/assets/ganesha-emblem.webp`,
- * matching the exact airy presentation from the reference screenshot.
+ * sized cleanly from 320px mobile phones through desktop.
  */
 export default function RoyalScrollCard({ guestName = '' }) {
   const displayName = getGuestDisplayName(guestName);
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
       className="w-full max-w-[540px] mx-auto"
@@ -21,54 +23,57 @@ export default function RoyalScrollCard({ guestName = '' }) {
         <img
           src="/assets/scroll-frame.webp"
           alt="शाही विवाह निमंत्रण पत्रिका"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-contain select-none pointer-events-none"
         />
 
-        <div className="absolute inset-x-[14%] top-[12.5%] bottom-[14.5%] flex flex-col items-center justify-center text-center px-3 sm:px-6">
+        <div className="absolute inset-x-[13%] top-[12%] bottom-[14%] flex flex-col items-center justify-center text-center px-2 sm:px-6 overflow-hidden">
           <img
             src="/assets/ganesha-emblem.webp"
             alt="श्री गणेशाय नमः"
             loading="lazy"
-            className="w-12 sm:w-16 h-auto mb-2"
+            decoding="async"
+            className="w-10 sm:w-16 h-auto mb-1 sm:mb-2 shrink-0"
           />
 
-          <p className="font-serif text-[11px] sm:text-sm text-[#711F2C] font-semibold">
+          <p className="font-serif text-[10px] sm:text-sm text-[#711F2C] font-semibold leading-tight">
             {FAMILY_INVITE.sacredBlessing}
           </p>
 
-          <p className="mt-1 font-serif text-[10px] sm:text-xs font-semibold text-[#8B3A4B]">
-            Dear {displayName} ❤️ — We Would Love to Celebrate With You!
+          <p className="mt-0.5 sm:mt-1 font-serif text-[9px] sm:text-xs font-semibold text-[#8B3A4B] leading-snug max-w-full truncate">
+            Dear {displayName} ❤️ — Celebrate With Us!
           </p>
 
-          <p className="mt-1.5 font-serif text-[10px] sm:text-xs text-[#9C5530] leading-relaxed max-w-xs">
+          <p className="mt-1 sm:mt-1.5 font-serif text-[8.5px] sm:text-xs text-[#9C5530] leading-snug sm:leading-relaxed max-w-xs">
             {FAMILY_INVITE.panchangLine}
           </p>
 
-          <div className="my-2.5 sm:my-3.5 space-y-1">
-            <h3 className="font-display text-xl sm:text-3xl text-[#711F2C]">
+          <div className="my-1.5 sm:my-3.5 space-y-0.5 sm:space-y-1">
+            <h3 className="font-display text-lg sm:text-3xl text-[#711F2C] leading-tight">
               {COUPLE.groomFormal}
             </h3>
-            <p className="font-sans text-[10px] sm:text-xs font-semibold text-[#9C5530]">
+            <p className="font-sans text-[8.5px] sm:text-xs font-semibold text-[#9C5530] leading-snug">
               {FAMILY_INVITE.hostsTop}
             </p>
-            <p className="font-serif text-[9px] sm:text-[11px] text-[#55402E]">
+            <p className="font-serif text-[8px] sm:text-[11px] text-[#55402E] leading-snug">
               {COUPLE.groomAddress}
             </p>
 
-            <p className="font-serif italic text-base sm:text-xl text-[#C27D58] py-0.5">परिणय</p>
+            <p className="font-serif italic text-sm sm:text-xl text-[#C27D58] py-0.5">परिणय</p>
 
-            <h3 className="font-display text-xl sm:text-3xl text-[#711F2C]">
+            <h3 className="font-display text-lg sm:text-3xl text-[#711F2C] leading-tight">
               {COUPLE.brideFormal}
             </h3>
-            <p className="font-sans text-[10px] sm:text-xs font-semibold text-[#9C5530]">
+            <p className="font-sans text-[8.5px] sm:text-xs font-semibold text-[#9C5530] leading-snug">
               {FAMILY_INVITE.hostsBottom}
             </p>
-            <p className="font-serif text-[9px] sm:text-[11px] text-[#55402E]">
+            <p className="font-serif text-[8px] sm:text-[11px] text-[#55402E] leading-snug">
               {COUPLE.brideAddress}
             </p>
           </div>
 
-          <p className="mt-1 font-serif text-[9px] sm:text-[11px] text-[#8B3A4B] font-medium">
+          <p className="mt-0.5 sm:mt-1 font-serif text-[8px] sm:text-[11px] text-[#8B3A4B] font-medium leading-snug">
             {FAMILY_INVITE.ritualDirectionNote}
           </p>
         </div>

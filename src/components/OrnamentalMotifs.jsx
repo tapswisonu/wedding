@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 /**
  * Delicate lotus-mandala watermark used softly behind luxury sections.
@@ -131,31 +131,48 @@ export function GoldLotusDivider({ className = '' }) {
  * Reusable section header with eyebrow, serif title, gold divider, and optional subtitle.
  */
 export function SectionHeading({ eyebrow, title, subtitle, light = false }) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
       className="text-center max-w-2xl mx-auto px-4"
     >
       {eyebrow && (
-        <p
-          className={`font-serif text-sm sm:text-base tracking-[0.12em] mb-3 ${
+        <motion.p
+          initial={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
+          whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, delay: 0.08 }}
+          className={`font-serif text-xs sm:text-base tracking-[0.12em] mb-2.5 sm:mb-3 ${
             light ? 'text-[#E7C983]' : 'text-[#9B7835]'
           }`}
         >
           {eyebrow}
-        </p>
+        </motion.p>
       )}
-      <h2
+      <motion.h2
+        initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
+        whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.65, delay: 0.14 }}
         className={`font-display text-3xl sm:text-5xl tracking-tight leading-tight ${
           light ? 'text-[#FDFBF7]' : 'text-[#711F2C]'
         }`}
       >
         {title}
-      </h2>
-      <GoldLotusDivider className="my-5" />
+      </motion.h2>
+      <motion.div
+        initial={prefersReducedMotion ? undefined : { opacity: 0, scaleX: 0.6 }}
+        whileInView={prefersReducedMotion ? undefined : { opacity: 1, scaleX: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      >
+        <GoldLotusDivider className="my-4 sm:my-5" />
+      </motion.div>
       {subtitle && (
         <p
           className={`text-sm sm:text-base leading-relaxed font-light ${
@@ -387,23 +404,25 @@ export function RoyalCirclePortrait({
  */
 export function CornerFloralLantern({ side = 'left', className = '' }) {
   const isRight = side === 'right';
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div
       className={`pointer-events-none select-none ${isRight ? 'scale-x-[-1]' : ''} ${className}`}
       aria-hidden="true"
     >
-      <div className="relative w-36 h-44 sm:w-52 sm:h-60 lg:w-60 lg:h-68">
+      <div className="relative w-28 h-36 sm:w-52 sm:h-60 lg:w-60 lg:h-68">
         {/* Swaying Real Golden Lantern (`/assets/lantern.webp`) */}
         <motion.div
-          animate={{ rotate: [-2.4, 2.4, -2.4] }}
+          animate={prefersReducedMotion ? undefined : { rotate: [-2.4, 2.4, -2.4] }}
           transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
           style={{ transformOrigin: 'top center' }}
-          className="absolute top-6 left-10 sm:left-14 w-14 sm:w-20 lg:w-22 z-10"
+          className="absolute top-4 sm:top-6 left-7 sm:left-14 w-11 sm:w-20 lg:w-22 z-10 will-change-transform"
         >
           <motion.div
-            animate={{ opacity: [0.35, 0.72, 0.35], scale: [0.95, 1.08, 0.95] }}
+            animate={prefersReducedMotion ? undefined : { opacity: [0.35, 0.72, 0.35], scale: [0.95, 1.08, 0.95] }}
             transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute bottom-3 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(255,226,154,0.8)_0%,transparent_72%)] blur-sm"
+            className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 w-12 sm:w-16 h-12 sm:h-16 rounded-full bg-[radial-gradient(circle,rgba(255,226,154,0.8)_0%,transparent_72%)] blur-sm"
           />
           <img
             src="/assets/lantern.webp"

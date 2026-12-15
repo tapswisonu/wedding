@@ -1,10 +1,11 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 /**
  * Ornate glowing brass Diya with realistic multi-layered flickering flame and pulsing aura.
  */
 export function AnimatedDiya({ className = '', size = 'md', delay = 0 }) {
+  const prefersReducedMotion = useReducedMotion();
   const dimensions =
     size === 'lg' ? 'w-16 h-16 sm:w-20 sm:h-20' : size === 'sm' ? 'w-10 h-10' : 'w-12 h-12 sm:w-14 sm:h-14';
 
@@ -12,10 +13,14 @@ export function AnimatedDiya({ className = '', size = 'md', delay = 0 }) {
     <div className={`relative inline-flex items-center justify-center select-none ${dimensions} ${className}`} aria-hidden="true">
       {/* Pulsing warm candle halo */}
       <motion.div
-        animate={{
-          scale: [0.92, 1.18, 0.96, 1.12, 0.92],
-          opacity: [0.35, 0.65, 0.42, 0.6, 0.35],
-        }}
+        animate={
+          prefersReducedMotion
+            ? { opacity: 0.45 }
+            : {
+                scale: [0.92, 1.18, 0.96, 1.12, 0.92],
+                opacity: [0.35, 0.65, 0.42, 0.6, 0.35],
+              }
+        }
         transition={{
           duration: 2.6,
           delay,
@@ -30,11 +35,15 @@ export function AnimatedDiya({ className = '', size = 'md', delay = 0 }) {
         <motion.path
           d="M40 8 C46 18 50 26 46 34 C44 37 36 37 34 34 C30 26 34 18 40 8 Z"
           fill="url(#diyaOuterFlame)"
-          animate={{
-            scaleX: [1, 0.92, 1.07, 0.95, 1],
-            scaleY: [1, 1.08, 0.94, 1.05, 1],
-            rotate: [-2, 3, -3, 2, -2],
-          }}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  scaleX: [1, 0.92, 1.07, 0.95, 1],
+                  scaleY: [1, 1.08, 0.94, 1.05, 1],
+                  rotate: [-2, 3, -3, 2, -2],
+                }
+          }
           style={{ transformOrigin: '40px 35px' }}
           transition={{
             duration: 1.9,
@@ -47,10 +56,14 @@ export function AnimatedDiya({ className = '', size = 'md', delay = 0 }) {
         <motion.path
           d="M40 16 C43.5 22 45 28 43 33 C42 35 38 35 37 33 C35 28 36.5 22 40 16 Z"
           fill="#FFF7D1"
-          animate={{
-            scaleY: [1, 1.12, 0.92, 1.06, 1],
-            opacity: [0.9, 1, 0.82, 0.98, 0.9],
-          }}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  scaleY: [1, 1.12, 0.92, 1.06, 1],
+                  opacity: [0.9, 1, 0.82, 0.98, 0.9],
+                }
+          }
           style={{ transformOrigin: '40px 34px' }}
           transition={{
             duration: 1.4,
@@ -177,6 +190,9 @@ export function ShubhLabhMedallion({ wordDevanagari, wordEnglish, delay = 0 }) {
  * Rich cinematic layer of drifting marigold & rose petals + golden stardust sparks (like a live wedding film).
  */
 export function CinematicPetalsAndSparks({ petalCount = 14, sparkCount = 16 }) {
+  const prefersReducedMotion = useReducedMotion();
+  if (prefersReducedMotion) return null;
+
   const petals = Array.from({ length: petalCount }).map((_, i) => ({
     id: `p-${i}`,
     left: `${(i * 7.3 + 4) % 94}%`,
