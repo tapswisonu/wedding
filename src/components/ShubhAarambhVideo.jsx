@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
-import { getGuestDisplayName } from '../utils/guestUtils';
+import { getGuestHindiSalutation } from '../utils/guestUtils';
 
 /**
  * Full-screen responsive Shubh Aarambh video opening experience.
@@ -9,7 +9,7 @@ import { getGuestDisplayName } from '../utils/guestUtils';
  * aspect ratio with a subtle gold cinema frame, and avoids harsh black bars.
  */
 export default function ShubhAarambhVideo({ guestName, onComplete }) {
-  const displayName = getGuestDisplayName(guestName);
+  const salutation = getGuestHindiSalutation(guestName);
   const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef(null);
   const completedRef = useRef(false);
@@ -104,7 +104,7 @@ export default function ShubhAarambhVideo({ guestName, onComplete }) {
       animate={{ opacity: 1 }}
       exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.02 }}
       transition={{ duration: prefersReducedMotion ? 0.25 : 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-50 w-full h-[100dvh] bg-[#19060B] flex flex-col justify-between overflow-hidden select-none"
+      className="fixed inset-0 z-50 w-full max-w-full h-[100dvh] bg-[#19060B] grid grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden select-none"
     >
       {/* Blurred Ambient Backdrop preventing harsh black bars on mobile portrait/widescreen */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -117,34 +117,34 @@ export default function ShubhAarambhVideo({ guestName, onComplete }) {
       </div>
 
       {/* Top Safe-Area Overlay Bar */}
-      <div className="relative z-30 w-full flex items-center justify-between gap-2 px-3 sm:px-7 pt-[max(0.85rem,env(safe-area-inset-top))]">
+      <div className="relative z-30 w-full flex items-center justify-between gap-2 px-3 sm:px-7 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <button
           type="button"
           onClick={toggleAudio}
           aria-label={isMuted ? 'Enable video sound' : 'Mute video sound'}
-          className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#1F090E]/80 backdrop-blur-md border border-[#C5A46D]/60 text-[#F8F3E9] text-xs sm:text-sm font-serif hover:bg-[#711F2C] transition-colors cursor-pointer shadow-lg shrink-0"
+          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-full bg-[#1F090E]/85 backdrop-blur-md border border-[#C5A46D]/60 text-[#F8F3E9] text-[11px] sm:text-sm font-serif hover:bg-[#711F2C] transition-colors cursor-pointer shadow-lg shrink-0"
         >
           {isMuted ? (
             <>
-              <VolumeX className="w-4 h-4 text-[#E7CE9B] shrink-0" />
+              <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E7CE9B] shrink-0" />
               <span>Tap for Sound</span>
             </>
           ) : (
             <>
-              <Volume2 className="w-4 h-4 text-[#E7CE9B] shrink-0" />
+              <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E7CE9B] shrink-0" />
               <span>Sound On</span>
             </>
           )}
         </button>
 
-        <span className="pointer-events-none inline-flex items-center px-3.5 py-1.5 min-h-[38px] rounded-full bg-[#1F090E]/80 backdrop-blur-md border border-[#C5A46D]/55 text-[#F8E4B4] text-xs sm:text-sm font-serif shadow-lg max-w-[54%] truncate">
-          Dear {displayName} ❤️
+        <span className="pointer-events-none inline-flex items-center px-3 py-1 min-h-[36px] rounded-full bg-[#1F090E]/85 backdrop-blur-md border border-[#C5A46D]/55 text-[#F8E4B4] text-[11px] sm:text-sm font-serif shadow-lg max-w-[48%] truncate">
+          प्रिय {salutation} ❤️
         </span>
       </div>
 
       {/* Centered Aspect-Preserving Cinema Video Frame */}
-      <div className="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-3 sm:px-8 py-2">
-        <div className="relative flex items-center justify-center max-w-full max-h-full rounded-2xl overflow-hidden border border-[#C5A46D]/50 bg-[#140408] shadow-[0_24px_65px_rgba(0,0,0,0.65)]">
+      <div className="relative z-20 min-h-0 min-w-0 w-full h-full flex items-center justify-center px-3 sm:px-8 py-2 overflow-hidden">
+        <div className="relative flex items-center justify-center w-full h-full max-w-[440px] sm:max-w-4xl max-h-[calc(100dvh-8.5rem)] rounded-2xl overflow-hidden border border-[#C5A46D]/50 bg-[#140408] shadow-[0_24px_65px_rgba(0,0,0,0.65)]">
           <video
             ref={videoRef}
             src="/assets/shubh-aarambh.mp4"
@@ -161,7 +161,7 @@ export default function ShubhAarambhVideo({ guestName, onComplete }) {
             onTimeUpdate={handleTimeUpdate}
             onEnded={handleFinish}
             onError={handleFinish}
-            className="block w-auto h-auto max-w-full max-h-[calc(100dvh-9.5rem)] sm:max-h-[calc(100dvh-8.5rem)] object-contain"
+            className="block w-full h-full object-contain"
           />
 
           {/* Subtle Playback Progress Strip */}

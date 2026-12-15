@@ -23,16 +23,18 @@ export default function LocationSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.75 }}
-            className="lg:col-span-5 relative rounded-3xl bg-[#FDF9F4] border border-[#C5A46D]/55 shadow-[0_20px_45px_rgba(72,50,32,0.14)] px-9 py-12 sm:px-12 sm:py-14 flex flex-col justify-between overflow-hidden"
+            className="lg:col-span-5 relative rounded-3xl bg-[#FDF9F4] border border-[#C5A46D]/55 shadow-[0_20px_45px_rgba(72,50,32,0.14)] hover:shadow-[0_24px_55px_rgba(72,50,32,0.2)] transition-shadow duration-300 px-12 pt-24 pb-20 sm:px-[14%] sm:pt-[18%] sm:pb-[16%] lg:px-16 lg:pt-24 lg:pb-20 flex flex-col justify-between overflow-hidden"
           >
             <img
               src="/assets/location-card-frame.jpg"
               alt=""
               aria-hidden="true"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-fill select-none pointer-events-none"
             />
             <div
-              className="pointer-events-none absolute inset-[9%] rounded-2xl bg-[#FDF9F4]/60"
+              className="pointer-events-none absolute inset-x-[12.5%] inset-y-[13.5%] rounded-2xl bg-[#FDF9F4]/80"
               aria-hidden="true"
             />
 

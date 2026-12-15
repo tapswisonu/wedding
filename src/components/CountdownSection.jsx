@@ -1,5 +1,5 @@
 import React from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { COUPLE } from '../data/weddingData';
 import { useCountdown } from '../hooks/useCountdown';
@@ -7,11 +7,16 @@ import { AnimatedDiya, CinematicPetalsAndSparks } from './AnimatedDecorations';
 import { MandalaWatermark, SectionHeading } from './OrnamentalMotifs';
 
 function AnimatedDigit({ value, label }) {
+  const prefersReducedMotion = useReducedMotion();
   const formatted = String(value).padStart(2, '0');
 
   return (
     <div className="flex flex-col items-center">
-      <div className="relative w-full aspect-square max-w-[148px] rounded-3xl bg-[#2D0D14]/82 backdrop-blur-md border border-[#E7C983]/50 shadow-[0_20px_50px_rgba(0,0,0,0.35)] flex flex-col items-center justify-center overflow-hidden p-3">
+      <div className="relative w-full aspect-square max-w-[148px] rounded-3xl bg-[#2D0D14]/84 backdrop-blur-md border border-[#E7C983]/55 shadow-[0_20px_50px_rgba(0,0,0,0.35)] hover:-translate-y-1 transition-transform duration-300 flex flex-col items-center justify-center overflow-hidden p-3">
+        <span
+          className="pointer-events-none absolute inset-1.5 rounded-2xl border border-[#E7C983]/20"
+          aria-hidden="true"
+        />
         <span
           className="pointer-events-none absolute inset-x-4 top-1/2 h-[1px] bg-[#E7C983]/15"
           aria-hidden="true"
@@ -19,9 +24,9 @@ function AnimatedDigit({ value, label }) {
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={formatted}
-            initial={{ y: 18, opacity: 0 }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -18, opacity: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { y: -16, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="font-display text-4xl sm:text-6xl text-[#FDFBF7] tabular-nums leading-none"
           >

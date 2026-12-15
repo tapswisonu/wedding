@@ -292,11 +292,11 @@ export default function AdminPanel() {
             className="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
           />
           <div
-            className="pointer-events-none absolute inset-x-[12%] inset-y-[13%] rounded-2xl bg-[#F8F2E6]/60 backdrop-blur-[0.5px]"
+            className="pointer-events-none absolute inset-x-[15%] inset-y-[13%] rounded-2xl bg-[#F8F2E6]/74 backdrop-blur-[0.5px]"
             aria-hidden="true"
           />
 
-          <div className="relative z-10 px-10 py-14 sm:px-12 sm:py-16 text-center">
+          <div className="relative z-10 px-16 py-18 sm:px-20 sm:py-20 text-center">
             <img
               src="/assets/ganesha-emblem.webp"
               alt="श्री गणेशाय नमः"

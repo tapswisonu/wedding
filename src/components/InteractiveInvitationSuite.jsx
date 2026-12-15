@@ -28,7 +28,7 @@ export function SaveTheDateCrimsonSection({ onDownloadIcs }) {
         </p>
 
         {/* Golden Botanical Frame Card (`/assets/pull-card-frame.jpg`) with Gold String & `/assets/pull-seal.webp` */}
-        <div className="mt-10 mx-auto w-full max-w-[560px] min-h-[345px] rounded-2xl bg-[#FDFBF7] shadow-[0_24px_55px_rgba(38,5,11,0.45)] border border-[#C5A46D]/60 px-10 py-10 sm:px-14 sm:py-12 flex flex-col items-center justify-center relative overflow-hidden">
+        <div className="mt-8 sm:mt-10 mx-auto w-full max-w-[560px] min-h-[260px] sm:min-h-[345px] rounded-2xl bg-[#FDFBF7] shadow-[0_24px_55px_rgba(38,5,11,0.45)] border border-[#C5A46D]/60 px-6 py-8 sm:px-14 sm:py-12 flex flex-col items-center justify-center relative overflow-hidden">
           <img
             src="/assets/pull-card-frame.jpg"
             alt=""
@@ -294,7 +294,7 @@ export function MeetTheCoupleShowcase() {
           <RoyalCirclePortrait
             src="/images/groom.jpg"
             alt={COUPLE.groomFull}
-            sizeClass="w-60 h-60 sm:w-72 sm:h-72"
+            sizeClass="w-52 h-52 sm:w-72 sm:h-72"
             objectPosition="object-[50%_12%]"
           />
           <span className="mt-5 font-serif text-xs tracking-[0.22em] uppercase text-[#9B7B45]">
@@ -343,7 +343,7 @@ export function MeetTheCoupleShowcase() {
           <RoyalCirclePortrait
             src="/images/bride.jpg"
             alt={COUPLE.brideFull}
-            sizeClass="w-60 h-60 sm:w-72 sm:h-72"
+            sizeClass="w-52 h-52 sm:w-72 sm:h-72"
             objectPosition="object-[50%_18%]"
           />
           <span className="mt-5 font-serif text-xs tracking-[0.22em] uppercase text-[#9B7B45]">

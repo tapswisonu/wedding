@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUp, Film, Mail, Share2 } from 'lucide-react';
 import { COUPLE } from '../data/weddingData';
-import { getGuestDisplayName } from '../utils/guestUtils';
+import { getGuestHindiSalutation } from '../utils/guestUtils';
 import { AnimatedDiya } from './AnimatedDecorations';
 import { GoldLotusDivider, MonogramWaxStamp } from './OrnamentalMotifs';
 
@@ -75,13 +75,13 @@ function FallingFooterHearts() {
 }
 
 export default function Footer({ guestName = '', onReplayVideo }) {
-  const displayName = getGuestDisplayName(guestName);
+  const salutation = getGuestHindiSalutation(guestName);
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="relative crimson-handmade-paper text-[#FDFBF7] pt-16 pb-12 px-4 sm:px-6 lg:px-8 border-t border-[#C5A059]/35 overflow-hidden">
+    <footer className="relative crimson-handmade-paper text-[#FDFBF7] pt-16 pb-24 sm:pb-14 px-4 sm:px-6 lg:px-8 border-t border-[#C5A059]/35 overflow-hidden">
       {/* Continuous Animated Falling Red & Pink Hearts */}
       <FallingFooterHearts />
 
@@ -143,8 +143,8 @@ export default function Footer({ guestName = '', onReplayVideo }) {
           </button>
         </div>
 
-        <p className="mt-8 font-serif text-sm sm:text-base text-[#F3EBE1]/90">
-          Dear {displayName}, We Would Love to Celebrate Our Special Day With You! ❤️
+        <p className="mt-8 font-serif text-sm sm:text-base text-[#F3EBE1]/92 max-w-md">
+          प्रिय {salutation}, हमारे पावन विवाह उत्सव में आपकी उपस्थिति से खुशियाँ दोगुनी हो जाएँगी! ❤️
         </p>
         <p className="mt-2 font-serif text-base sm:text-lg text-[#F7DF9C] tracking-wide">
           Two Hearts, One Soul, Forever Together ❤️

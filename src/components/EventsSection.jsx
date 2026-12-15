@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   CalendarPlus,
   ChevronLeft,
@@ -43,6 +43,7 @@ function downloadEventIcs(event) {
  * Interactive 3D Animated Wedding Functions Book matching the reference cover & 2-page spread.
  */
 export default function EventsSection() {
+  const prefersReducedMotion = useReducedMotion();
   const [isBookOpen, setIsBookOpen] = useState(false);
   const [pageIndex, setPageIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -206,18 +207,26 @@ export default function EventsSection() {
                       />
 
                       <AnimatePresence mode="wait" custom={direction}>
-                        <motion.div
+                  <motion.div
                           key={activeEvent.id}
                           custom={direction}
-                          initial={{ opacity: 0, rotateY: direction > 0 ? 18 : -18, x: direction > 0 ? 24 : -24 }}
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, rotateY: direction > 0 ? 14 : -14, x: direction > 0 ? 20 : -20 }
+                          }
                           animate={{ opacity: 1, rotateY: 0, x: 0 }}
-                          exit={{ opacity: 0, rotateY: direction > 0 ? -18 : 18, x: direction > 0 ? -24 : 24 }}
-                          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, rotateY: direction > 0 ? -14 : 14, x: direction > 0 ? -20 : 20 }
+                          }
+                          transition={{ duration: prefersReducedMotion ? 0.25 : 0.48, ease: [0.22, 1, 0.36, 1] }}
                           style={{ transformOrigin: 'center center' }}
                           className="grid grid-cols-1 md:grid-cols-2"
                         >
                           {/* LEFT PAGE: Event Number + Tilted Photo + Poetic Note */}
-                          <div className="relative ivory-paper-texture p-6 sm:p-9 border-b md:border-b-0 md:border-r border-[#C5A46D]/35 flex flex-col justify-between min-h-[430px] sm:min-h-[500px]">
+                          <div className="relative ivory-paper-texture p-5 sm:p-9 border-b md:border-b-0 md:border-r border-[#C5A46D]/35 flex flex-col justify-between min-h-[320px] md:min-h-[500px]">
                             <div
                               className="pointer-events-none absolute inset-3 rounded-lg border border-[#C5A46D]/35"
                               aria-hidden="true"
@@ -230,17 +239,24 @@ export default function EventsSection() {
                               </p>
 
                               {/* Tilted Photo Frame */}
-                              <div className="mt-5 -rotate-1 hover:rotate-0 transition-transform duration-500 bg-[#FFFFFF] p-2.5 rounded-2xl border border-[#E4D6C1] shadow-[0_16px_38px_rgba(85,64,46,0.16)] w-full max-w-[275px]">
+                              <motion.div
+                                initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.45, delay: 0.08 }}
+                                className="mt-4 sm:mt-5 -rotate-1 hover:rotate-0 transition-transform duration-500 bg-[#FFFFFF] p-2 sm:p-2.5 rounded-2xl border border-[#E4D6C1] shadow-[0_16px_38px_rgba(85,64,46,0.16)] w-full max-w-[265px] sm:max-w-[275px]"
+                              >
                                 <div className="aspect-[4/3] rounded-xl overflow-hidden">
                                   <img
                                     src={activeEvent.image}
                                     alt={activeEvent.name}
-                                    className="w-full h-full object-cover"
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                                   />
                                 </div>
-                              </div>
+                              </motion.div>
 
-                              <p className="mt-5 font-serif italic text-sm sm:text-base text-[#55402E] leading-relaxed max-w-xs">
+                              <p className="mt-4 sm:mt-5 font-serif italic text-sm sm:text-base text-[#55402E] leading-relaxed max-w-xs">
                                 {activeEvent.description}
                               </p>
                             </div>
@@ -249,7 +265,7 @@ export default function EventsSection() {
                               <button
                                 type="button"
                                 onClick={handleCloseBook}
-                                className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-[#FDF8F4] border border-[#C5A46D]/55 text-xs font-serif text-[#711F2C] hover:bg-[#EFE6D6] transition-colors cursor-pointer shadow-sm"
+                                className="inline-flex items-center gap-1 min-h-[36px] px-4 py-1.5 rounded-full bg-[#FDF8F4] border border-[#C5A46D]/55 text-xs font-serif text-[#711F2C] hover:bg-[#EFE6D6] transition-colors cursor-pointer shadow-sm"
                               >
                                 <ChevronLeft className="w-3.5 h-3.5" />
                                 बंद करें
@@ -261,7 +277,7 @@ export default function EventsSection() {
                           </div>
 
                           {/* RIGHT PAGE: Event Title, Date, Time, Venue, Directions & Calendar */}
-                          <div className="relative ivory-paper-texture p-6 sm:p-9 flex flex-col justify-between min-h-[430px] sm:min-h-[500px]">
+                          <div className="relative ivory-paper-texture p-5 sm:p-9 flex flex-col justify-between min-h-[340px] md:min-h-[500px]">
                             <div
                               className="pointer-events-none absolute inset-3 rounded-lg border border-[#C5A46D]/35"
                               aria-hidden="true"

@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { COUPLE } from '../data/weddingData';
-import { getGuestDisplayName } from '../utils/guestUtils';
 import { CinematicPetalsAndSparks } from './AnimatedDecorations';
 import { CornerFloralLantern, TornPaperEdge } from './OrnamentalMotifs';
 
@@ -89,12 +88,8 @@ function AnimatedCoupleNames() {
   );
 }
 
-export default function HeroSection({ guestName = '' }) {
+export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
-  const displayName = getGuestDisplayName(guestName);
-  const invitedText = guestName
-    ? `Dear ${displayName} ❤️ • ${displayName}, You Are Cordially Invited!`
-    : 'Dear Guest ❤️ • You Are Cordially Invited!';
 
   return (
     <section
@@ -141,14 +136,7 @@ export default function HeroSection({ guestName = '' }) {
           className="w-8 sm:w-11 h-auto mb-1.5 drop-shadow-sm"
         />
 
-        <motion.p
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.16 }}
-          className="mb-1.5 px-3.5 py-1 rounded-full bg-[#FFF8F0]/82 backdrop-blur-xs border border-[#C5A46D]/50 font-serif text-[11px] sm:text-xs text-[#711F2C] shadow-xs max-w-[90vw] sm:max-w-full truncate"
-        >
-          {invitedText}
-        </motion.p>
+       
 
         <motion.p
           initial={{ opacity: 0, y: 8 }}

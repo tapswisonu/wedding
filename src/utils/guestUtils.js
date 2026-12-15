@@ -55,10 +55,17 @@ export function getRouteContext(loc = window.location) {
 }
 
 /**
- * Returns a clean display name with "Guest" fallback when no name is resolved.
+ * Returns a clean Hindi-friendly display name with respectful honorific ("जी") for named guests,
+ * or "अतिथि" when no guest name is supplied.
  */
 export function getGuestDisplayName(guestName) {
-  return sanitizeClientGuestName(guestName) || 'Guest';
+  return sanitizeClientGuestName(guestName) || 'अतिथि';
+}
+
+export function getGuestHindiSalutation(guestName) {
+  const clean = sanitizeClientGuestName(guestName);
+  if (!clean) return 'अतिथि';
+  return clean.endsWith('जी') ? clean : `${clean} जी`;
 }
 
 /**
@@ -69,21 +76,21 @@ export function buildInviteUrl(token, origin = window.location.origin) {
 }
 
 /**
- * Generates the exact WhatsApp invitation sharing message for a guest.
+ * Generates the Hindi WhatsApp invitation sharing message for a guest.
  */
 export function buildWhatsAppShareMessage(guestName, inviteUrl) {
-  const safeName = getGuestDisplayName(guestName);
+  const salutation = getGuestHindiSalutation(guestName);
   return [
-    `Hello ${safeName}! ❤️`,
+    `नमस्ते ${salutation}! ❤️`,
     '',
-    'You are specially invited to celebrate our wedding.',
+    'आपको हमारे शुभ विवाह उत्सव में सपरिवार सादर आमंत्रित किया जाता है।',
     '',
-    'We would be delighted to have you with us on our special day.',
+    'हमारे इस पावन और विशेष दिन पर आपकी गरिमामयी उपस्थिति हमारे लिए अत्यंत हर्ष का विषय होगी।',
     '',
-    'Open your personalized invitation here:',
+    'अपना व्यक्तिगत निमंत्रण यहाँ खोलें:',
     inviteUrl,
     '',
-    'With love ❤️',
+    'सप्रेम ❤️',
   ].join('\n');
 }
 

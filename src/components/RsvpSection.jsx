@@ -91,7 +91,7 @@ export default function RsvpSection({ guestName = '' }) {
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-display text-3xl sm:text-4xl text-[#711F2C]">
-                  धन्यवाद, {confirmedData.name} जी!
+                  धन्यवाद, {confirmedData.name} 
                 </h3>
                 <p className="text-sm sm:text-base text-[#55402E] max-w-md mx-auto leading-relaxed">
                   {confirmedData.attendance === 'accept'

@@ -411,7 +411,7 @@ export function CornerFloralLantern({ side = 'left', className = '' }) {
       className={`pointer-events-none select-none ${isRight ? 'scale-x-[-1]' : ''} ${className}`}
       aria-hidden="true"
     >
-      <div className="relative w-28 h-36 sm:w-52 sm:h-60 lg:w-60 lg:h-68">
+      <div className="relative w-24 h-32 sm:w-52 sm:h-60 lg:w-60 lg:h-68">
         {/* Swaying Real Golden Lantern (`/assets/lantern.webp`) */}
         <motion.div
           animate={prefersReducedMotion ? undefined : { rotate: [-2.4, 2.4, -2.4] }}
